@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Korteksled Teknoloji</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Reset and Core Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* Prevent scrolling for the "Poster" feel */
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+        }
+
+        /* Background Image Handling */
+        .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* High-quality Luxury Bathroom Image from Unsplash */
+            background-image: url('https://images.unsplash.com/photo-1620626012053-1540945511b0?q=80&w=2500&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+            animation: slowZoom 20s infinite alternate;
+        }
+
+        /* Dark Overlay for readability */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(48, 99, 255, 0.98), rgba(0,0,0,0.7));
+            backdrop-filter: blur(2px); /* Slight blur to entire background for focus */
+            z-index: -1;
+        }
+
+        /* Main Container - Flexbox for centering */
+        main {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            max-width: 600px; /* Constraints for desktop */
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Typography */
+        .brand-header {
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeDown 1s ease-out forwards;
+            animation-delay: 0.2s;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+
+        h1.slogan {
+            font-family: 'Roboto Condensed';
+            font-size: 3.3rem;
+            line-height: 1.1;
+            margin-bottom: 43px;
+            font-style: bold;
+            text-shadow: 0 4px 10px rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            animation: fadeUp 1s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        /* Glassmorphism Buttons */
+        .links-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeUp 1s ease-out forwards;
+            animation-delay: 0.8s;
+        }
+
+        .glass-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            padding: 18px 25px;
+            width: 100%;
+            
+            /* The Glass Effect */
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px); /* Safari support */
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px; /* Slight rounding, keeping it modern */
+            
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hover Effects */
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Shine effect on hover */
+        .glass-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .glass-btn:hover::after {
+            left: 100%;
+        }
+
+        /* Button Icons (SVG) */
+        .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            fill: white;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            font-size: 0.75rem;
+            opacity: 0.6;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+            animation-delay: 1.2s;
+        }
+
+        /* Animations */
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.6; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            h1.slogan {
+                font-size: 2.5rem;
+            }
+            body {
+                overflow-y: auto; /* Allow scrolling on small screens if content is tall */
+            }
+            .bg-image {
+                position: fixed; /* Keep background static on mobile scroll */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Layer -->
+    <div class="bg-image"></div>
+    <div class="overlay"></div>
+
+    <!-- Main Content -->
+    <main>
+        <header class="brand-header">
+            <div class="brand-name">Korteksled</div>
+        </header>
+
+        <h1 class="slogan">Görüntünün Sınırlarını Zorlayın</h1>
+
+        <div class="links-container">
+            <!-- Link 1: Website -->
+            <a href="https://korteksled.com/" class="glass-btn">
+                <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                Web Sitesi
+            </a>
+
+            <!-- Link 2: Instagram -->
+            <a href="https://www.instagram.com/korteksled_teknoloji?igsh=c2w3ejVxemUwYTlr&utm_source=qr" class="glass-btn">
+                <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 3.8 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                Instagram
+            </a>
+
+            <!-- Link 3: Facebook -->
+            <a href="https://www.facebook.com/profile.php?id=61586638334230" class="glass-btn">
+                <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.15 5.96C15.21 5.96 16.12 6.04 16.12 6.04V8.51H15.02C13.78 8.51 13.39 9.28 13.39 10.07V12.06H16.18L15.74 14.96H13.39V21.96C18.16 21.21 21.82 17.06 21.82 12.06C21.82 6.53 17.32 2.04 12 2.04Z"/></svg>
+                Facebook
+            </a>
+              <!-- Link 4: Eposta -->
+            <a href="info@korteksled.com" class="glass-btn">
+    <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+    </svg>
+    <span>E-posta</span>
+</a>
+        </div>
+
+        <footer>
+           
+        </footer>
+    </main>
+</body>
+</html>
